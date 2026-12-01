@@ -1,0 +1,200 @@
+/* =========================================================
+   Rokunin Apparel - shared styles
+   Colours from SRS UIR-01, breakpoints from SRS Table 4.4
+   ========================================================= */
+
+/* ---------- 1. Colours and sizes in one place ---------- */
+:root {
+    --navy: #1F3864;
+    --navy-dark: #14264a;
+    --orange: #BF5710;       /* button colour (passes 4.5:1 contrast with white text) */
+    --orange-dark: #a4490d;
+    --red: #b3261e;
+    --text: #1b1b1b;
+    --muted: #5a5f6b;
+    --line: #d9dce3;
+    --bg: #f6f7fb;
+    --white: #ffffff;
+    --radius: 8px;
+    --shadow: 0 2px 10px rgba(20, 38, 74, 0.08);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy); }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h1 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem); } /* text grows with screen size */
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.site-main { min-height: 60vh; padding-bottom: 2rem; }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; } /* keyboard users */
+
+/* ---------- 3. Header and navigation ---------- */
+.site-header {
+    background: var(--navy);
+    position: sticky;            /* header stays at the top when scrolling */
+    top: 0;
+    z-index: 50;
+}
+.header-inner { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
+
+.logo { color: var(--white); font-weight: 800; letter-spacing: 0.08em; text-decoration: none; }
+.logo span { color: #f2a36b; }
+
+.main-nav { display: flex; gap: 0.25rem; }
+.main-nav a,
+.header-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;            /* big enough to tap on a phone */
+    padding: 0 0.75rem;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: var(--radius);
+}
+.main-nav a:hover,
+.header-actions a:hover { background: rgba(255, 255, 255, 0.12); }
+
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+
+.cart-badge {
+    display: inline-block;
+    min-width: 22px;
+    margin-left: 0.35rem;
+    padding: 0 6px;
+    border-radius: 11px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.nav-toggle {
+    display: none;               /* only shown on phones (see section 8) */
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-primary   { background: var(--orange); color: var(--white); }
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-secondary { background: var(--white); color: var(--navy); border-color: var(--navy); }
+.btn-danger    { background: var(--red); color: var(--white); }
+
+/* ---------- 5. Forms ---------- */
+.form { max-width: 520px; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+
+input, select, textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+input[type="checkbox"], input[type="radio"] { width: auto; min-height: auto; }
+
+.input-error { border-color: var(--red); }
+.field-error { color: var(--red); font-size: 0.9rem; margin-top: 0.25rem; }
+
+/* Success / error messages */
+.alert { padding: 0.75rem 1rem; border-radius: var(--radius); border-left: 5px solid; background: var(--white); margin: 1rem 0; }
+.alert-success { border-color: #1e7a3c; }
+.alert-error   { border-color: var(--red); }
+
+/* ---------- 6. Product cards (used by the shop and home page) ---------- */
+.product-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+
+.product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.product-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #e9edf5; }
+.product-card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.product-card-body .btn { margin-top: auto; }
+.price { font-weight: 700; color: var(--orange-dark); margin: 0; }
+
+/* Tables (orders, admin lists) */
+.table-wrap { overflow-x: auto; }   /* wide tables scroll sideways on phones */
+table { width: 100%; border-collapse: collapse; background: var(--white); }
+th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: #e9edf5; color: var(--navy); }
+
+/* ---------- 7. Footer ---------- */
+.site-footer { background: var(--navy-dark); color: #dfe5f1; padding: 2rem 0 1rem; }
+.site-footer a { color: var(--white); }
+.site-footer p { margin: 0.25rem 0; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.footer-brand { font-weight: 800; letter-spacing: 0.08em; color: var(--white); }
+.footer-heading { font-weight: 700; color: var(--white); }
+.footer-copy { text-align: center; font-size: 0.85rem; margin-top: 1.5rem !important; }
+
+/* ---------- 8. Mobile: below 768px ---------- */
+@media (max-width: 767px) {
+    .header-inner { flex-wrap: wrap; gap: 0.25rem; }
+    .logo { font-size: 0.9rem; letter-spacing: 0.03em; }
+    .header-actions a { padding: 0 0.4rem; }
+    .container { padding: 0 0.75rem; }
+    .nav-toggle { display: block; order: 3; }
+    .header-actions { order: 2; gap: 0; }
+
+    .main-nav {
+        display: none;           /* hidden until the menu button is pressed */
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        padding-bottom: 0.75rem;
+    }
+    .main-nav.open { display: flex; }
+
+    .form .btn-primary { width: 100%; } /* full-width main button on phones */
+}
+
+/* ---------- 9. Tablet: 768px and above ---------- */
+@media (min-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid  { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 10. Desktop: 1024px and above ---------- */
+@media (min-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
