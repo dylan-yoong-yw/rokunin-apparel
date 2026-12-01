@@ -38,6 +38,7 @@ h1 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem); } /* text grows with sc
 
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
 .site-main { min-height: 60vh; padding-bottom: 2rem; }
+.section { padding-top: 2rem; }
 
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; } /* keyboard users */
 
@@ -83,7 +84,7 @@ h1 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem); } /* text grows with sc
 }
 
 .nav-toggle {
-    display: none;               /* only shown on phones (see section 8) */
+    display: none;               /* only shown on phones (see section 9) */
     width: 44px;
     height: 44px;
     background: transparent;
@@ -136,7 +137,7 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: auto; }
 .alert-success { border-color: #1e7a3c; }
 .alert-error   { border-color: var(--red); }
 
-/* ---------- 6. Product cards (used by the shop and home page) ---------- */
+/* ---------- 6. Product cards and tables ---------- */
 .product-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 
 .product-card {
@@ -152,13 +153,35 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: auto; }
 .product-card-body .btn { margin-top: auto; }
 .price { font-weight: 700; color: var(--orange-dark); margin: 0; }
 
-/* Tables (orders, admin lists) */
 .table-wrap { overflow-x: auto; }   /* wide tables scroll sideways on phones */
 table { width: 100%; border-collapse: collapse; background: var(--white); }
 th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
 th { background: #e9edf5; color: var(--navy); }
 
-/* ---------- 7. Footer ---------- */
+/* ---------- 7. Home page ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: var(--white);
+    padding: 3.5rem 0;
+}
+.hero h1 { color: var(--white); margin: 0.25rem 0 0.75rem; }
+.hero-kicker { color: #f2a36b; font-weight: 700; margin: 0; }
+
+.category-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    background: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+}
+.category-chip:hover { background: var(--navy); color: var(--white); }
+
+/* ---------- 8. Footer ---------- */
 .site-footer { background: var(--navy-dark); color: #dfe5f1; padding: 2rem 0 1rem; }
 .site-footer a { color: var(--white); }
 .site-footer p { margin: 0.25rem 0; }
@@ -167,7 +190,7 @@ th { background: #e9edf5; color: var(--navy); }
 .footer-heading { font-weight: 700; color: var(--white); }
 .footer-copy { text-align: center; font-size: 0.85rem; margin-top: 1.5rem !important; }
 
-/* ---------- 8. Mobile: below 768px ---------- */
+/* ---------- 9. Mobile: below 768px ---------- */
 @media (max-width: 767px) {
     .header-inner { flex-wrap: wrap; gap: 0.25rem; }
     .logo { font-size: 0.9rem; letter-spacing: 0.03em; }
@@ -188,13 +211,13 @@ th { background: #e9edf5; color: var(--navy); }
     .form .btn-primary { width: 100%; } /* full-width main button on phones */
 }
 
-/* ---------- 9. Tablet: 768px and above ---------- */
+/* ---------- 10. Tablet: 768px and above ---------- */
 @media (min-width: 768px) {
     .product-grid { grid-template-columns: repeat(2, 1fr); }
     .footer-grid  { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ---------- 10. Desktop: 1024px and above ---------- */
+/* ---------- 11. Desktop: 1024px and above ---------- */
 @media (min-width: 1024px) {
     .product-grid { grid-template-columns: repeat(3, 1fr); }
 }
