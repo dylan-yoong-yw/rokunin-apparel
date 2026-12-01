@@ -1,0 +1,16 @@
+# Don't show a list of files when a folder has no index page
+Options -Indexes
+
+# Open index.php when someone visits the site address
+DirectoryIndex index.php index.html
+
+# Block hidden files (.git, .gitignore, .htaccess) and notes/data files
+<FilesMatch "(^\.|\.(sql|md|log|ini|bak)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
