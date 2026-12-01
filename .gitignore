@@ -1,0 +1,12 @@
+# Real passwords – never upload
+config/config.php
+
+# Uploaded payment proofs (keep the folder, not the files)
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+.vscode/
