@@ -44,6 +44,21 @@ CROSS JOIN (
 ) s
 ORDER BY p.product_id, s.sort_key;
 
+-- ---------- Product photos ----------
+INSERT INTO product_image (product_id, image_path, sort_order) VALUES
+(1,  'assets/images/products/rising_sun_roundneck.jpg', 0),
+(2,  'assets/images/products/rising_sun_roundneck_long_sleeve.jpg', 0),
+(3,  'assets/images/products/rising_sun_polo.jpg', 0),
+(4,  'assets/images/products/rising_sun_polo_long_sleeve.jpg', 0),
+(5,  'assets/images/products/kappa_roundneck.jpg', 0),
+(6,  'assets/images/products/kappa_roundneck_long_sleeve.jpg', 0),
+(7,  'assets/images/products/kappa_polo.jpg', 0),
+(8,  'assets/images/products/kappa_polo_long_sleeve.jpg', 0),
+(9,  'assets/images/products/path_of_flowers_roundneck.jpg', 0),
+(10, 'assets/images/products/path_of_flowers_roundneck_long_sleeve.jpg', 0),
+(11, 'assets/images/products/path_of_flowers_polo.jpg', 0),
+(12, 'assets/images/products/path_of_flowers_polo_long_sleeve.jpg', 0);
+
 -- ---------- Meet-up collection slots (dates relative to import day) ----------
 INSERT INTO collection_slot (location, slot_time) VALUES
 ('UNIMAS - Centre for Student Affairs', DATE_ADD(CURDATE(), INTERVAL 3 DAY) + INTERVAL 17 HOUR),
