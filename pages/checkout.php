@@ -57,6 +57,17 @@ if ($step===5) {
                     $s=$pdo->prepare("INSERT INTO orders(order_code,user_id,delivery_method,slot_id,delivery_address,delivery_fee,total_amount,status) VALUES(?,?,?,?,?,?,?,'pending_payment')");
                     $s->execute([$code,$uid,$d['method'],$d['slot_id'],$d['address'],number_format($fresh['fee']/100,2,'.',''),number_format($fresh['total']/100,2,'.','')]);
                     $id=(int)$pdo->lastInsertId();
+
+if ($id < 1 || $id > 9999) {
+    throw new DomainException('Order reference limit reached.');
+}
+
+$code = sprintf('RKN-%s-%04d', date('Y'), $id);
+
+$updateCode = $pdo->prepare(
+    'UPDATE orders SET order_code=? WHERE order_id=?'
+);
+$updateCode->execute([$code, $id]);
                     $s=$pdo->prepare('INSERT INTO order_item(order_id,product_id,size_id,quantity,unit_price) VALUES(?,?,?,?,?)');
                     foreach($fresh['cart']['items'] as $item) $s->execute([$id,$item['product_id'],$item['size_id'],$item['qty'],number_format($item['unit']/100,2,'.','')]);
                     $pdo->commit();
