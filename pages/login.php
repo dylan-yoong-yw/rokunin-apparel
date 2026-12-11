@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__.'/../includes/init.php';
 
@@ -6,8 +5,16 @@ $pageTitle = 'Login';
 $pageStyles = ['assets/css/account.css'];
 $error = '';
 
+// Preserve the intended destination for checkout logins.
+$redirectTo = $_POST['redirect'] ?? $_GET['redirect'] ?? '';
+
+$destination = $redirectTo === 'checkout'
+    ? 'pages/checkout.php'
+    : 'pages/dashboard.php';
+
+// Redirect users who are already logged in.
 if (is_logged_in()) {
-    redirect(is_admin() ? 'admin/index.php' : 'pages/dashboard.php');
+    redirect(is_admin() ? 'admin/index.php' : $destination);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -22,10 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         // Retrieve account and prevent concurrent login updates.
         $s = $pdo->prepare(
-            'SELECT *, 
+            'SELECT *,
             (locked_until > NOW()) AS is_locked
             FROM users WHERE email = ? FOR UPDATE'
         );
+
         $s->execute([$email]);
         $user = $s->fetch();
 
@@ -51,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          locked_until = NULL
                      WHERE user_id = ?'
                 );
+
                 $s->execute([$user['user_id']]);
             }
 
@@ -64,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          locked_until = NULL
                      WHERE user_id = ?'
                 );
+
                 $s->execute([$user['user_id']]);
 
                 $pdo->commit();
@@ -73,18 +83,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 login_user($user);
 
+                // Redirect admin or customer to the correct page.
                 redirect(
                     is_admin()
                         ? 'admin/index.php'
-                        : 'pages/dashboard.php'
+                        : $destination
                 );
+
                 exit;
             }
 
             // Increase failed login attempts.
             $failedAttempts++;
 
-            // Lock account after five consecutive failed attempts.
+            // NFR-09: Lock account after five consecutive failed attempts.
             if ($failedAttempts >= 5) {
                 $s = $pdo->prepare(
                     'UPDATE users
@@ -151,6 +163,13 @@ require __DIR__.'/../includes/header.php';
     <form method="post">
 
         <?= csrf_field() ?>
+
+        <!-- Preserve checkout destination after form submission -->
+        <input
+            type="hidden"
+            name="redirect"
+            value="<?= $redirectTo === 'checkout' ? 'checkout' : '' ?>"
+        >
 
         <label>
             Email
