@@ -6,5 +6,5 @@ $pageTitle='My Account'; $pageStyles=['assets/css/account.css']; require __DIR__
 <section class="account-container"><h1>My Account</h1><p>Welcome, <?=e($user['full_name'])?>!</p>
 <?php if(isset($_GET['updated'])): ?><p class="account-success">Profile updated.</p><?php endif; ?>
 <dl><?php foreach(['full_name'=>'Name','email'=>'Email','phone'=>'Phone','institution'=>'Institution','default_address'=>'Address','role'=>'Role'] as $key=>$label): ?><dt><?=e($label)?></dt><dd><?=e($user[$key]??'')?> </dd><?php endforeach; ?></dl>
-<p><a href="<?=url('pages/edit_profile.php')?>">Edit profile</a></p><form method="post" action="<?=url('pages/logout.php')?>"><?=csrf_field()?><button>Logout</button></form></section>
+<p><a href="<?=url('pages/edit_profile.php')?>">Edit profile</a></p><p><a href="<?=url('pages/orders.php')?>">My orders &amp; payments</a></p><form method="post" action="<?=url('pages/logout.php')?>"><?=csrf_field()?><button>Logout</button></form></section>
 <?php require __DIR__.'/../includes/footer.php'; ?>

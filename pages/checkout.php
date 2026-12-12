@@ -71,7 +71,10 @@ $updateCode->execute([$code, $id]);
                     $s=$pdo->prepare('INSERT INTO order_item(order_id,product_id,size_id,quantity,unit_price) VALUES(?,?,?,?,?)');
                     foreach($fresh['cart']['items'] as $item) $s->execute([$id,$item['product_id'],$item['size_id'],$item['qty'],number_format($item['unit']/100,2,'.','')]);
                     $pdo->commit();
-                    unset($_SESSION['cart'],$_SESSION['checkout_state'],$_SESSION['checkout_review']); redirect('pages/checkout.php?step=5&order_id='.$id);
+                    unset($_SESSION['cart'],$_SESSION['checkout_state'],$_SESSION['checkout_review']);
+                    // Package 5: email the order confirmation + QR payment instructions (FR-20). A failed email never blocks the order.
+                    try { require_once __DIR__.'/../includes/payment.php'; payment_email_order_submitted($id); } catch(Throwable $mailEx) { error_log('Order email: '.$mailEx->getMessage()); }
+                    redirect('pages/checkout.php?step=5&order_id='.$id);
                 } catch(Throwable $ex) { if($pdo->inTransaction()) $pdo->rollBack(); throw $ex; }
             }
             throw new DomainException('Invalid checkout action.');
