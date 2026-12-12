@@ -159,3 +159,14 @@ CREATE TABLE settings (
     setting_key   VARCHAR(50) PRIMARY KEY,
     setting_value VARCHAR(255) NOT NULL
 );
+
+-- Package 5: log of every email sent or failed (IR-08, NFR-23)
+CREATE TABLE email_log (
+    log_id     INT AUTO_INCREMENT PRIMARY KEY,
+    recipient  VARCHAR(150) NOT NULL,
+    subject    VARCHAR(200) NOT NULL,
+    status     ENUM('sent','failed') NOT NULL,
+    attempts   TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    last_error VARCHAR(500),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
