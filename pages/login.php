@@ -14,7 +14,7 @@ $destination = $redirectTo === 'checkout'
 
 // Redirect users who are already logged in.
 if (is_logged_in()) {
-    redirect(is_admin() ? 'admin/index.php' : 'pages/dashboard.php');
+    redirect(is_admin() ? 'admin/index.php' : $destination);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

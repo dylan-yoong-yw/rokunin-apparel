@@ -9,7 +9,17 @@ CREATE TABLE users (
     role            ENUM('customer','admin') NOT NULL DEFAULT 'customer',
     institution     VARCHAR(100),
     default_address TEXT,
+    failed_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,  -- NEW: wrong password count (NFR-09)
+    locked_until    DATETIME NULL,                        -- NEW: account locked until this time (NFR-09)
     created_at      DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- NEW: one-time password reset links (FR-03)
+CREATE TABLE password_resets (
+    user_id    INT PRIMARY KEY,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE category (
@@ -148,4 +158,15 @@ CREATE TABLE bulk_inquiry (
 CREATE TABLE settings (
     setting_key   VARCHAR(50) PRIMARY KEY,
     setting_value VARCHAR(255) NOT NULL
+);
+
+-- Package 5: log of every email sent or failed (IR-08, NFR-23)
+CREATE TABLE email_log (
+    log_id     INT AUTO_INCREMENT PRIMARY KEY,
+    recipient  VARCHAR(150) NOT NULL,
+    subject    VARCHAR(200) NOT NULL,
+    status     ENUM('sent','failed') NOT NULL,
+    attempts   TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    last_error VARCHAR(500),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
