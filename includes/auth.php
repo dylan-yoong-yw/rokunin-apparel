@@ -47,7 +47,9 @@ function require_login(): void
 // Put at the TOP of every admin page, before any HTML: require_admin();
 function require_admin(): void
 {
-    require_login(); // public users go to the login page first
+    if (!is_logged_in()) {
+        redirect('pages/login.php');
+    }
     if (!is_admin()) {
         http_response_code(403);
         exit('403 - Access denied. Administrators only.');
