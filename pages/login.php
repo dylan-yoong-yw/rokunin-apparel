@@ -8,7 +8,11 @@ $error = '';
 // Preserve the intended destination for checkout logins.
 $redirectTo = $_POST['redirect'] ?? $_GET['redirect'] ?? '';
 
-$destination = $redirectTo === 'checkout'
+// checkout.php sets checkout_pending when a guest tries to check out,
+// so after login (or register + login) they go back to checkout.
+$fromCheckout = $redirectTo === 'checkout' || !empty($_SESSION['checkout_pending']);
+
+$destination = $fromCheckout
     ? 'pages/checkout.php'
     : 'pages/dashboard.php';
 
@@ -154,6 +158,12 @@ require __DIR__.'/../includes/header.php';
         </p>
     <?php endif; ?>
 
+    <?php if ($fromCheckout): ?>
+        <p class="account-info">
+            Log in to continue to checkout. Your cart is saved.
+        </p>
+    <?php endif; ?>
+
     <?php if ($error): ?>
         <p class="account-error">
             <?= e($error) ?>
@@ -168,7 +178,7 @@ require __DIR__.'/../includes/header.php';
         <input
             type="hidden"
             name="redirect"
-            value="<?= $redirectTo === 'checkout' ? 'checkout' : '' ?>"
+            value="<?= $fromCheckout ? 'checkout' : '' ?>"
         >
 
         <label>

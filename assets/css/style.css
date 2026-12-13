@@ -214,7 +214,7 @@ th { background: #e9edf5; color: var(--navy); }
 /* ---------- 10. Tablet: 768px and above ---------- */
 @media (min-width: 768px) {
     .product-grid { grid-template-columns: repeat(2, 1fr); }
-    .footer-grid  { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid  { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---------- 11. Desktop: 1024px and above ---------- */
