@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $_SESSION['bulk_notice'] = 'Thank you! Your inquiry BULK-' . $bulkId . ' has been sent. We will contact you with a quotation soon.';
-        redirect('pages/bulk-order.php');
+        redirect('pages/bulk_order.php');
     }
 }
 
