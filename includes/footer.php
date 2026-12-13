@@ -16,14 +16,8 @@ $pageScripts = $pageScripts ?? [];
         </div>
         <div>
             <p class="footer-heading">Contact</p>
-            <p><a href="mailto:hello@rokunin.example">hello@rokunin.example</a></p>
-            <p><a href="#" target="_blank" rel="noopener">Instagram</a> · <a href="#" target="_blank" rel="noopener">TikTok</a></p>
-        </div>
-        <div>
-            <p class="footer-heading">Info</p>
-            <p><a href="<?= url('pages/delivery.php') ?>">Delivery</a></p>
-            <p><a href="<?= url('pages/payment-info.php') ?>">Payment</a></p>
-            <p><a href="<?= url('pages/privacy.php') ?>">Privacy Notice</a></p>
+            <p><a href="mailto:apparelrokunin09@gmail.com">apparelrokunin09@gmail.com</a></p>
+            <p><a href="<?= url('pages/contact.php') ?>">Send us an inquiry</a></p>
         </div>
     </div>
     <p class="footer-copy">&copy; <?= date('Y') ?> Rokunin Apparel</p>
