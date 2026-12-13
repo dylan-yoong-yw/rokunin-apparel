@@ -1,0 +1,86 @@
+/* =========================================================
+   Size Guide, Reviews and Bulk Orders pages
+   Uses the shared theme variables from style.css
+   ========================================================= */
+
+.info-page h1 { margin-bottom: 0.5rem; }
+.page-intro { max-width: 720px; color: var(--muted); margin-top: 0; }
+
+.info-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.info-card h2 { margin-top: 0; font-size: 1.3rem; }
+
+.info-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.info-grid .info-card { margin-bottom: 0; }
+.info-grid + .info-card { margin-top: 1.5rem; }
+
+.small-note { font-size: 0.85rem; margin: 0.5rem 0 0; }
+
+/* ---------- Size guide ---------- */
+.size-chart-table td, .size-chart-table th { text-align: center; }
+.size-chart-table tr.size-row-match td {
+    background: #fde8d9;
+    font-weight: 700;
+}
+.size-result {
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+.measure-steps { padding-left: 1.25rem; }
+.measure-steps li { margin-bottom: 0.5rem; }
+
+/* ---------- Reviews ---------- */
+.review-product { margin: 0.35rem 0 0; font-weight: 600; }
+.review-filter { display: inline-flex; align-items: center; gap: 0.5rem; }
+.review-filter select { width: auto; }
+
+/* Star rating input: 5 stars, highlights up to the hovered/selected star */
+.star-input {
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+}
+.star-input legend { width: 100%; font-weight: 600; margin-bottom: 0.35rem; }
+.star-input input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.star-input label {
+    font-size: 2rem;
+    line-height: 1;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9ced8;
+    cursor: pointer;
+}
+.star-input input:checked ~ label,
+.star-input label:hover,
+.star-input label:hover ~ label { color: var(--orange); }
+.star-input input:focus-visible + label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.star-input .field-error { width: 100%; order: -1; }
+
+/* ---------- Bulk order form ---------- */
+.bulk-form { max-width: none; }
+.bulk-form h2 { margin-top: 0.5rem; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0 1.25rem; }
+
+@media (min-width: 768px) {
+    .info-grid { grid-template-columns: 3fr 2fr; }
+    .form-grid-2 { grid-template-columns: 1fr 1fr; }
+}
