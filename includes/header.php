@@ -38,9 +38,9 @@ foreach ($_SESSION['cart'] ?? [] as $item) {
         <nav class="main-nav" aria-label="Main">
             <a href="<?= url('index.php') ?>">Home</a>
             <a href="<?= url('pages/shop.php') ?>">Shop</a>
-            <a href="<?= url('pages/size-guide.php') ?>">Size Guide</a>
+            <a href="<?= url('pages/size_guide.php') ?>">Size Guide</a>
             <a href="<?= url('pages/reviews.php') ?>">Reviews</a>
-            <a href="<?= url('pages/bulk-order.php') ?>">Bulk Orders</a>
+            <a href="<?= url('pages/bulk_order.php') ?>">Bulk Orders</a>
             <a href="<?= url('pages/contact.php') ?>">Contact</a>
         </nav>
 
