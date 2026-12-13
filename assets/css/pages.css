@@ -80,6 +80,24 @@
 .bulk-form h2 { margin-top: 0.5rem; }
 .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0 1.25rem; }
 
+/* ---------- Contact page ---------- */
+.info-page .muted { color: var(--muted); font-weight: 400; }
+.contact-form { max-width: none; }
+.contact-form textarea { width: 100%; resize: vertical; }
+.char-count { text-align: right; margin-top: 0.25rem; }
+.char-count-low { color: var(--red); }
+.inquiry-list { display: grid; gap: 1rem; }
+.inquiry-item { border: 1px solid #e2e5ec; border-radius: var(--radius); padding: 0.9rem 1rem; }
+.inquiry-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.inquiry-head span:not(.inquiry-status) { color: var(--muted); }
+.inquiry-message { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+.inquiry-status { margin-left: auto; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.inquiry-status-new         { background: #e8edf7; color: var(--navy); }
+.inquiry-status-in-progress { background: #fbeee4; color: #8a3f0b; }
+.inquiry-status-resolved    { background: #e5f3ea; color: #155d2e; }
+.inquiry-reply { margin-top: 0.75rem; padding: 0.6rem 0.9rem; background: #f5f7fb; border-left: 4px solid var(--orange); border-radius: 4px; }
+.inquiry-reply p { margin: 0.3rem 0 0; overflow-wrap: anywhere; }
+
 @media (min-width: 768px) {
     .info-grid { grid-template-columns: 3fr 2fr; }
     .form-grid-2 { grid-template-columns: 1fr 1fr; }

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setupReviewFilter();
     setupReviewForm();
     setupBulkForm();
+    setupContactForm();
 });
 
 /* ---------- Helpers: show / clear an error under a field ---------- */
@@ -145,8 +146,77 @@ function setupBulkForm() {
 
     // Check a field as soon as the user leaves it
     Object.keys(rules).forEach(function (name) {
-        form.elements[name].addEventListener('blur', function () { check(name); });
+        const field = form.elements[name];
+        field.addEventListener('blur', function () { check(name); });
+        // Clear an error as soon as it is fixed, so the Send button doesn't jump under the mouse
+        field.addEventListener('input', function () {
+            if (field.classList.contains('input-error')) check(name);
+        });
     });
+
+    form.addEventListener('submit', function (event) {
+        const allOk = Object.keys(rules).map(check).every(Boolean);
+        if (!allOk) {
+            event.preventDefault();
+            const firstError = form.querySelector('.input-error');
+            if (firstError) firstError.focus();
+        }
+    });
+}
+
+/* ---------- 5. Contact form (Contact page) ---------- */
+function setupContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    const minLen = parseInt(form.dataset.minMessage, 10);
+    const maxLen = parseInt(form.dataset.maxMessage, 10);
+    const typeSelect = form.elements['inquiry_type'];
+    const orderField = document.getElementById('order-field');
+    const message = form.elements['message'];
+    const counter = document.getElementById('message-count');
+
+    const rules = {
+        name: v => /^[A-Za-z][A-Za-z .'\/@-]*$/.test(v) ? '' : "Enter your name (letters, spaces and . ' / @ - only).",
+        email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.',
+        inquiry_type: v => v ? '' : 'Choose what your inquiry is about.',
+        message: v => (v.length >= minLen && v.length <= maxLen) ? '' : 'Write a message between ' + minLen + ' and ' + maxLen + ' characters.'
+    };
+
+    function check(name) {
+        const msg = rules[name](form.elements[name].value.trim());
+        showFieldError(form, name, msg);
+        return msg === '';
+    }
+
+    // Show the "Related order" box only for order questions
+    function toggleOrderField() {
+        if (!orderField) return;
+        const show = typeSelect.value === 'Order Update';
+        orderField.hidden = !show;
+        if (!show && form.elements['order_id']) form.elements['order_id'].value = '';
+    }
+
+    // Live character counter
+    function updateCounter() {
+        const len = message.value.trim().length;
+        counter.textContent = len + ' / ' + maxLen;
+        counter.classList.toggle('char-count-low', len > 0 && len < minLen);
+    }
+
+    Object.keys(rules).forEach(function (name) {
+        const field = form.elements[name];
+        field.addEventListener('blur', function () { check(name); });
+        // Clear an error as soon as it is fixed, so the Send button doesn't jump under the mouse
+        field.addEventListener('input', function () {
+            if (field.classList.contains('input-error')) check(name);
+        });
+    });
+    typeSelect.addEventListener('change', function () { toggleOrderField(); check('inquiry_type'); });
+    message.addEventListener('input', updateCounter);
+
+    toggleOrderField();
+    updateCounter();
 
     form.addEventListener('submit', function (event) {
         const allOk = Object.keys(rules).map(check).every(Boolean);
